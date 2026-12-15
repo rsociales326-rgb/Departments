@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit 4 — Departments (A1 Warm-up)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #36414c; /* Gris acero suave para no cansar la vista */
+      color: #f1f5f9;
+    }
+
+    .photo-card {
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .photo-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .photo-card.selected {
+      border-color: #fbbf24;
+      box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.35);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between py-6 px-4 sm:px-6 lg:px-8 antialiased">
+
+  <main class="w-full max-w-4xl mx-auto my-auto">
+    
+    <!-- Título súper simple y directo -->
+    <header class="text-center mb-6">
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-white">
+        Which photo is like your job?
+      </h1>
+      <p class="text-sm sm:text-base text-slate-300 mt-1">
+        Click one photo and tell the class.
+      </p>
+    </header>
+
+    <!-- 3 fotos grandes y claras: equipo, solo/a, o con clientes -->
+    <section class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5" id="cardsGrid">
+      
+      <!-- Opción 1: En equipo / Departamento -->
+      <button
+        type="button"
+        data-idx="0"
+        class="photo-card selected text-left bg-[#2b353f] border-2 border-slate-600/70 rounded-2xl overflow-hidden shadow-xl cursor-pointer focus:outline-none"
+      >
+        <div class="relative h-44 sm:h-48 w-full bg-[#232b34]">
+          <img
+            src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=700&q=80"
+            onerror="this.onerror=null;this.src='https://placehold.co/700x480/2b353f/e2e8f0?text=In+a+Team';"
+            alt="People working together in a team"
+            class="w-full h-full object-cover brightness-95"
+          />
+          <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-slate-900/80 text-amber-300 text-xs font-bold">
+            A · In a team
+          </span>
+        </div>
+        <div class="p-4">
+          <p class="text-base font-semibold text-white">
+            "I work in a team."
+          </p>
+          <p class="text-xs text-slate-300 mt-1">
+            Sales · IT · Finance · HR · Admin
+          </p>
+        </div>
+      </button>
+
+      <!-- Opción 2: Por su cuenta / Independiente -->
+      <button
+        type="button"
+        data-idx="1"
+        class="photo-card text-left bg-[#2b353f] border-2 border-slate-600/70 rounded-2xl overflow-hidden shadow-xl cursor-pointer focus:outline-none"
+      >
+        <div class="relative h-44 sm:h-48 w-full bg-[#232b34]">
+          <img
+            src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=700&q=80"
+            onerror="this.onerror=null;this.src='https://placehold.co/700x480/2b353f/e2e8f0?text=On+My+Own';"
+            alt="Person working on a laptop alone"
+            class="w-full h-full object-cover brightness-95"
+          />
+          <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-slate-900/80 text-amber-300 text-xs font-bold">
+            B · On my own
+          </span>
+        </div>
+        <div class="p-4">
+          <p class="text-base font-semibold text-white">
+            "I work on my own."
+          </p>
+          <p class="text-xs text-slate-300 mt-1">
+            No department · Freelance · Solo
+          </p>
+        </div>
+      </button>
+
+      <!-- Opción 3: Con clientes / Personas -->
+      <button
+        type="button"
+        data-idx="2"
+        class="photo-card text-left bg-[#2b353f] border-2 border-slate-600/70 rounded-2xl overflow-hidden shadow-xl cursor-pointer focus:outline-none"
+      >
+        <div class="relative h-44 sm:h-48 w-full bg-[#232b34]">
+          <img
+            src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=700&q=80"
+            onerror="this.onerror=null;this.src='https://placehold.co/700x480/2b353f/e2e8f0?text=With+Customers';"
+            alt="Two professionals talking with a client"
+            class="w-full h-full object-cover brightness-95"
+          />
+          <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-slate-900/80 text-amber-300 text-xs font-bold">
+            C · With customers
+          </span>
+        </div>
+        <div class="p-4">
+          <p class="text-base font-semibold text-white">
+            "I meet customers."
+          </p>
+          <p class="text-xs text-slate-300 mt-1">
+            Clients · Service · Projects
+          </p>
+        </div>
+      </button>
+
+    </section>
+
+    <!-- Caja única de conversación nivel A1 que cambia según la foto elegida -->
+    <section class="mt-6 bg-[#2b353f] border border-slate-600/70 rounded-2xl p-5 sm:p-6 shadow-xl">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div class="space-y-1.5">
+          <span id="choiceTag" class="inline-block text-xs font-bold uppercase tracking-wider text-amber-300">
+            Photo A · In a team
+          </span>
+          <h2 id="talkQuestions" class="text-lg sm:text-xl font-semibold text-white">
+            1. Are you in a department? &nbsp;·&nbsp; 2. What is your department? &nbsp;·&nbsp; 3. How many people are in your team?
+          </h2>
+        </div>
+
+        <div class="bg-[#232b34] border border-slate-600/60 rounded-xl px-4 py-3 sm:min-w-[270px] shrink-0">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">
+            Say:
+          </p>
+          <p id="modelPhrase" class="text-sm text-amber-200 font-medium leading-relaxed">
+            “I work in [Sales / IT / Finance]. We have [5] people in my team.”
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Firma solicitada abajo -->
+    <footer class="mt-6 text-center text-sm text-slate-300/85 tracking-wide">
+      Teacher Verónica Hermida
+    </footer>
+  </main>
+
+  <script>
+    // Datos mínimos nivel A1 vinculados directamente a las 3 preguntas del Starting Point del libro
+    const options = [
+      {
+        tag: "Photo A · In a team",
+        questions: "1. Are you in a department?  ·  2. What is your department?  ·  3. How many people are in your team?",
+        phrase: "“I work in [Sales / IT / HR]. We have [5] people in my team.”"
+      },
+      {
+        tag: "Photo B · On my own",
+        questions: "1. Are you in a department?  ·  2. What is your job?  ·  3. What do you do every day?",
+        phrase: "“I'm not in a department. I'm a [designer / accountant]. I work on my own.”"
+      },
+      {
+        tag: "Photo C · With customers",
+        questions: "1. Do you meet customers?  ·  2. Are you in a team or on your own?  ·  3. What does your company make or sell?",
+        phrase: "“I work in a team and I meet customers. We sell [software / services].”"
+      }
+    ];
+
+    const cards = document.querySelectorAll(".photo-card");
+    const choiceTag = document.getElementById("choiceTag");
+    const talkQuestions = document.getElementById("talkQuestions");
+    const modelPhrase = document.getElementById("modelPhrase");
+
+    cards.forEach((card) => {
+      card.addEventListener("click", () => {
+        const idx = Number(card.dataset.idx);
+        cards.forEach((c) => c.classList.remove("selected"));
+        card.classList.add("selected");
+
+        choiceTag.textContent = options[idx].tag;
+        talkQuestions.textContent = options[idx].questions;
+        modelPhrase.textContent = options[idx].phrase;
+      });
+    });
+  </script>
+</body>
+</html>
